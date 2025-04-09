@@ -1,6 +1,10 @@
 tab tabpole% : [20,10.0,1]
 tab nb_? = [0,0,0]
 
+scoreGlobal = min(tabpole%)
+
+int player.competence = 0
+
 tab[0] = 20  // %tage du departement Pédagogie 
 tab[1] = 10.0 // %tage du departement Culture
 
@@ -10,15 +14,24 @@ genere_% :
         tab[i] = random(0,100)
     }
 
-if Culture cliqué : 
+click_Culture : 
     if (tab[0] < 80 && 
         nb_?[0] < min(formule de math pr dire que toute les 20% on a un "?" de + (=> (100-tab[O])/20])) &&
         audit == SUCCES) 
     {
         nb_?[0] ++
     }
+
+click_Pédagogie : 
+    if (tab[1] < 80 && 
+        nb_?[1] < min(formule de math pr dire que toute les 20% on a un "?" de + (=> (100-tab[O])/20])) &&
+        audit == SUCCES) 
+    {
+        nb_?[1] ++
+    }
     
     
+
 
 audit(id_pole) :
     if (player.competence >= required_competence_for_audit(id_pole)) {
@@ -71,4 +84,9 @@ give_malus(id_pole) :
         return 2
     }
     
-    
+/* partie dylan */
+
+zpkpz
+zegzkegpzk
+egpkzepgkzepgk
+/* Fin partie dylan */
