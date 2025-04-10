@@ -98,6 +98,22 @@ let nb_pi = new Map<NodeId, number>([
   ["sante", 0],
 ]);
 
+let nodes_displayed_competence = new Map<NodeId, Boolean>([
+  ["finance", false],
+  ["admin", false],
+  ["rh", false],
+  ["egali", false],
+  ["relations", false],
+  ["recherche", false],
+  ["devdur", false],
+  ["info", false],
+  ["pedagogique", false],
+  ["culture", false],
+  ["vie_etu", false],
+  ["sport", false],
+  ["sante", false],
+]);
+
 const iconMap: Record<NodeId, JSX.Element> = {
   finance: <FaMoneyBillWave />,
   admin: <FaUserTie />,
@@ -143,7 +159,10 @@ function App() {
     if (clickedNodes[n]) return;
     let temp: NodeId[] = [n];
 
-    let nb = (competence - required(n, difficulty)) * 9 > 0 ? 95 : 90 - (required(n, difficulty) - competence) * 9 + 5;
+    let nb =
+      (competence - required(n, difficulty)) * 9 > 0
+        ? 95
+        : 90 - (required(n, difficulty) - competence) * 9 + 5;
     if (Math.floor(Math.random() * 101) < nb) {
       toast.success("Audit réalisé avec succès !", {
         position: "top-center",
@@ -162,6 +181,7 @@ function App() {
             nb_pi.set(target, nb + 1);
           }
           temp.push(target);
+          nodes_displayed_competence.set(target, true);
         } else if (target === n && !clickedNodes[target]) {
           // source correspond à n
           const diff = difficulty.get(source) ?? 0; // difficulty[source]
@@ -171,6 +191,7 @@ function App() {
             nb_pi.set(source, nb + 1);
           }
           temp.push(source);
+          nodes_displayed_competence.set(source, true);
         }
       });
 
@@ -194,7 +215,9 @@ function App() {
       setClickedNodes((prev) => ({ ...prev, [n]: true }));
       // Met à jour la couleur du bouton
     } else {
-      setCompetence((competence - give_malus(n)) >= 0 ? (competence - give_malus(n)) : 0);
+      setCompetence(
+        competence - give_malus(n) >= 0 ? competence - give_malus(n) : 0
+      );
       toast.error("Audit raté !", {
         position: "top-center",
         autoClose: 2000,
@@ -336,7 +359,7 @@ function App() {
                 nodeRefs.current[node] = el;
               }}
             >
-              {iconMap[node]}
+              {iconMap[node]} {str_competence(node, clickedNodes[node])}
             </button>
           </div>
         </>
@@ -355,6 +378,19 @@ function strPI(n: NodeId, b: boolean) {
     }
   }
   return r;
+}
+
+function str_competence(n: NodeId, alreadyClicked: boolean) {
+  if (alreadyClicked) {
+    return;
+  } else {
+    let texte = "";
+    if (nodes_displayed_competence.get(n) === true) {
+      texte += ": ";
+      texte += required(n, difficulty).toString();
+    }
+    return texte;
+  }
 }
 
 function required(id: NodeId, n: Map<NodeId, number>) {
