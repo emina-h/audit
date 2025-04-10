@@ -1,5 +1,7 @@
 import { JSX, useEffect, useRef, useState } from "react";
 import "./App.css";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import {
   FaMoneyBillWave,
   FaUserTie,
@@ -143,6 +145,10 @@ function App() {
 
     let nb = (competence - required(n, difficulty)) * 9 > 0 ? 95 : 90 - (required(n, difficulty) - competence) * 9 + 5;
     if (Math.floor(Math.random() * 101) < nb) {
+      toast.success("Audit réalisé avec succès !", {
+        position: "top-center",
+        autoClose: 2000,
+      });
       setCompetence(competence + 1);
 
       // Parcourir les connections
@@ -188,6 +194,10 @@ function App() {
       setClickedNodes((prev) => ({ ...prev, [n]: true }));
     } else {
       setCompetence((competence - give_malus(n)) >= 0 ? (competence - give_malus(n)) : 0);
+      toast.error("Audit raté !", {
+        position: "top-center",
+        autoClose: 2000,
+      });
     }
   };
 
@@ -326,6 +336,7 @@ function App() {
           </button>
         </>
       ))}
+      <ToastContainer />
     </div>
   );
 }
