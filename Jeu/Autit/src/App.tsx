@@ -119,15 +119,27 @@ function App() {
     { x1: number; y1: number; x2: number; y2: number }[]
   >([]);
 
+  // useState pour les nodes cliqués
+  const [clickedNodes, setClickedNodes] = useState<Record<NodeId, boolean>>(
+    () =>
+      Object.fromEntries(nodes.map((n) => [n, false])) as Record<
+        NodeId,
+        boolean
+      >
+  );
+
   let temp = 0;
   for (const value of difficulty.values()) {
     temp += value;
   }
-  let moy = Math.ceil(temp / difficulty.size)
+  let moy = Math.ceil(temp / difficulty.size);
 
   const handleClick = (n: NodeId) => {
+    // Empêche le double-clic
+    if (clickedNodes[n]) return;
+
     if (competence >= required_competance(n)) {
-      setCompetence(competence + 1)
+      setCompetence(competence + 1);
 
       // Parcourir les connections
       connections.forEach(([source, target]: [NodeId, NodeId]) => {
@@ -139,8 +151,7 @@ function App() {
           if (nb < Math.floor((100 - diff) / 20)) {
             nb_pi.set(target, nb + 1);
           }
-        }
-        else if (target === n) {
+        } else if (target === n) {
           // source correspond à n
           const diff = difficulty.get(source) ?? 0; // difficulty[source]
           const nb = nb_pi.get(source) ?? 0;
@@ -151,12 +162,14 @@ function App() {
         }
       });
       const diffn = difficulty.get(n) ?? 0;
-      difficulty.set(n, (diffn + 20) < 100 ? diffn + 20 : 100)
-      nb_pi.set(n, Number(nb_pi.get(n)) > 1 ? Number(nb_pi.get(n)) - 1 : 0)
+      difficulty.set(n, diffn + 20 < 100 ? diffn + 20 : 100);
+      nb_pi.set(n, Number(nb_pi.get(n)) > 1 ? Number(nb_pi.get(n)) - 1 : 0);
+    } else {
+      setCompetence(competence - give_malus(n));
     }
-    else {
-      setCompetence(competence - give_malus(n))
-    }
+
+    // Marque le bouton comme cliqué
+    setClickedNodes((prev) => ({ ...prev, [n]: true }));
   };
 
   // Met à jour les lignes à chaque render ou resize
@@ -194,28 +207,32 @@ function App() {
 
   return (
     <div className="container" ref={containerRef}>
-      <div style={{
-        position: "absolute",
-        top: 10,
-        left: 10,
-        backgroundColor: "rgba(0, 0, 0, 0.5)",
-        color: "white",
-        padding: "8px 12px",
-        borderRadius: "8px",
-        fontSize: "16px"
-      }}>
+      <div
+        style={{
+          position: "absolute",
+          top: 10,
+          left: 10,
+          backgroundColor: "rgba(0, 0, 0, 0.5)",
+          color: "white",
+          padding: "8px 12px",
+          borderRadius: "8px",
+          fontSize: "16px",
+        }}
+      >
         Compétence : {competence}
       </div>
-      <div style={{
-        position: "absolute",
-        top: 10,
-        left: 150,
-        backgroundColor: "rgba(0, 0, 0, 0.5)",
-        color: "white",
-        padding: "8px 12px",
-        borderRadius: "8px",
-        fontSize: "16px"
-      }}>
+      <div
+        style={{
+          position: "absolute",
+          top: 10,
+          left: 150,
+          backgroundColor: "rgba(0, 0, 0, 0.5)",
+          color: "white",
+          padding: "8px 12px",
+          borderRadius: "8px",
+          fontSize: "16px",
+        }}
+      >
         Réussite : {moy}
       </div>
       <svg className="connections">
@@ -245,9 +262,8 @@ function App() {
             {iconMap[node]} {strPI(node)}
           </button>
         </>
-      ))
-      }
-    </div >
+      ))}
+    </div>
   );
 }
 
@@ -256,12 +272,12 @@ function capitalize(str: string) {
 }
 
 function strPI(n: NodeId) {
-  let r = ""
+  let r = "";
   const count = nb_pi.get(n) ?? 0; // default to 0 if undefined
   for (let i = 0; i < count; i++) {
     r += "?";
   }
-  return r
+  return r;
 }
 
 function required_competance(id: NodeId) {

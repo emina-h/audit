@@ -56,16 +56,15 @@ Tu as donc **2 stats** :
 - points de compétence
 - points de crédibilité dans l'organisation.
 
-Ton **objectif est double** :
+Ton **objectif est** :
 
-- Avoir les meilleurs stats
-- Maxé la santé globale de l'organisation
+- Avoir les meilleurs stats en ayant fait l'audit de toute l'entreprie
 
-Chaques pôle à auditer te rapporte des **récompenses** (pts de compétence et/ou crédibilité) si tu réussi ton audit.
+Chaques pôle à auditer te rapporte des **récompenses** (pts de compétence et/ou crédibilité) si tu réussi ton audit et des malus si tu le rate.
 
-**Réussir un audit** signifit que tes stats sont assez hautes pour attaquer un pôle. Moins le %tage de santé d'un pôle est haut, plus les requis sont conséquents mais meilleure est la récompense.
+**Réussir un audit** signifit que tes stats sont assez hautes pour attaquer un pôle. Moins le %tage de santé d'un pôle est haut, plus les requis sont conséquents mais meilleure est la récompense ( mais tu ne voit pas la santé des pôle, se sera ta chance qui jouera et les "?" aussi t'indiqueront les pôles qui puent)
 
-**Rater un audit** signifit que tes stats ne correspondent pas aux requis. Tu reçois donc un malus en crédibilité/compétence
+**Rater un audit** signifit que tes stats ne correspondent pas aux requis. Tu reçois donc un/des malus en crédibilité/compétence
 
 **(Attaquer) Auditer un pôle** rélève (ou pas) des suspicions sur l'état des pôles adjacents en fonction de son état de santé. On peut donc deviner quel pôle ne va pas bien et qu'il faudra l'auditer MAIS pour le faire , il nous faudra monter en stats.
 
