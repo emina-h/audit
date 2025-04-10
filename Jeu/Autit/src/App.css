@@ -202,14 +202,14 @@
 }
 
 .content-help p {
-  font-size: 1vw;
+  font-size: 1.2vw;
   display: flex;
   align-items: center;
   line-height: 2em;
 }
 
 .icon-large {
-  font-size: 1.5vw;
+  font-size: 2vw;
   vertical-align: middle;
   margin-right: 5px;
 }
