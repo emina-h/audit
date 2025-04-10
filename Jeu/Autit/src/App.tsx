@@ -80,6 +80,22 @@ let difficulty = new Map<NodeId, number>([
   ["sante", Math.floor(Math.random() * 101)],
 ]);
 
+let cred = new Map<NodeId, number>([
+  ["finance", Math.floor(Math.random() * 101)],
+  ["admin", Math.floor(Math.random() * 101)],
+  ["rh", Math.floor(Math.random() * 101)],
+  ["egali", Math.floor(Math.random() * 101)],
+  ["relations", Math.floor(Math.random() * 101)],
+  ["recherche", Math.floor(Math.random() * 101)],
+  ["devdur", Math.floor(Math.random() * 101)],
+  ["info", Math.floor(Math.random() * 101)],
+  ["pedagogique", Math.floor(Math.random() * 101)],
+  ["culture", Math.floor(Math.random() * 101)],
+  ["vie_etu", Math.floor(Math.random() * 101)],
+  ["sport", Math.floor(Math.random() * 101)],
+  ["sante", Math.floor(Math.random() * 101)],
+]);
+
 let nb_pi = new Map<NodeId, number>([
   ["finance", 0],
   ["admin", 0],
@@ -115,6 +131,7 @@ const iconMap: Record<NodeId, JSX.Element> = {
 function App() {
   const [showHelp, setShowHelp] = useState(false);
   const [competence, setCompetence] = useState(3);
+  const [credibilite, setCredibilite] = useState(5);
   const containerRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<Record<NodeId, HTMLButtonElement | null>>({} as any);
   const [lines, setLines] = useState<
@@ -141,8 +158,9 @@ function App() {
     if (clickedNodes[n]) return;
     let temp: NodeId[] = [n];
 
-    if (competence >= required_competance(n)) {
+    if (competence >= required(n, difficulty) && credibilite >= required(n, cred)) {
       setCompetence(competence + 1);
+      setCredibilite(credibilite + 1);
 
       // Parcourir les connections
       connections.forEach(([source, target]: [NodeId, NodeId]) => {
@@ -224,6 +242,7 @@ function App() {
     <div className="container" ref={containerRef}>
       <div className="content-state">
         <div className="competence">Compétence : {competence}</div>
+        <div className="credibilite">Crédibilité : {credibilite}</div>
         <div className="reussite">Réussite : {moy}</div>
       </div>
 
@@ -338,27 +357,27 @@ function strPI(n: NodeId, b: boolean) {
   return r;
 }
 
-function required_competance(id: NodeId) {
-  const diff = difficulty.get(id);
+function required(id: NodeId, n: Map<NodeId, number>) {
+  const temp = n.get(id);
 
-  if (diff === undefined) {
+  if (temp === undefined) {
     console.error(`Pas de difficulté trouvée pour ${id}`);
     return 5;
   }
 
-  if (diff >= 80) {
+  if (temp >= 80) {
     return 0;
   }
-  if (diff >= 60) {
+  if (temp >= 60) {
     return 1;
   }
-  if (diff >= 40) {
+  if (temp >= 40) {
     return 2;
   }
-  if (diff >= 20) {
+  if (temp >= 20) {
     return 3;
   }
-  if (diff >= 5) {
+  if (temp >= 5) {
     return 4;
   }
   return 5;
