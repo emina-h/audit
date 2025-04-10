@@ -144,7 +144,7 @@ function App() {
 
       // Parcourir les connections
       connections.forEach(([source, target]: [NodeId, NodeId]) => {
-        if (source === n) {
+        if (source === n && !clickedNodes[source]) {
           // source correspond à n
           const diff = difficulty.get(target) ?? 0; // difficulty[target]
           const nb = nb_pi.get(target) ?? 0;
@@ -152,7 +152,7 @@ function App() {
           if (nb < Math.floor((100 - diff) / 20)) {
             nb_pi.set(target, nb + 1);
           }
-        } else if (target === n) {
+        } else if (target === n && !clickedNodes[target]) {
           // source correspond à n
           const diff = difficulty.get(source) ?? 0; // difficulty[source]
           const nb = nb_pi.get(source) ?? 0;
@@ -162,15 +162,13 @@ function App() {
           }
         }
       });
-      const diffn = difficulty.get(n) ?? 0;
-      difficulty.set(n, diffn + 20 < 100 ? diffn + 20 : 100);
+      difficulty.set(n, 100);
       nb_pi.set(n, Number(nb_pi.get(n)) > 1 ? Number(nb_pi.get(n)) - 1 : 0);
+      // Marque le bouton comme cliqué
+      setClickedNodes((prev) => ({ ...prev, [n]: true }));
     } else {
       setCompetence(competence - give_malus(n));
     }
-
-    // Marque le bouton comme cliqué
-    setClickedNodes((prev) => ({ ...prev, [n]: true }));
   };
 
   // Met à jour les lignes à chaque render ou resize
@@ -262,7 +260,7 @@ function App() {
               nodeRefs.current[node] = el;
             }}
           >
-            {iconMap[node]} {strPI(node)}
+            {iconMap[node]} {strPI(node, clickedNodes[node])}
           </button>
         </>
       ))}
@@ -274,11 +272,13 @@ function capitalize(str: string) {
   return str.charAt(0).toUpperCase() + str.slice(1).replace(/-/g, " ");
 }
 
-function strPI(n: NodeId) {
+function strPI(n: NodeId, b: boolean) {
   let r = "";
-  const count = nb_pi.get(n) ?? 0; // default to 0 if undefined
-  for (let i = 0; i < count; i++) {
-    r += "?";
+  if (!b) {
+    const count = nb_pi.get(n) ?? 0; // default to 0 if undefined
+    for (let i = 0; i < count; i++) {
+      r += "?";
+    }
   }
   return r;
 }
