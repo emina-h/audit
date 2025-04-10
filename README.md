@@ -52,7 +52,7 @@ Les objectifs pédagogiques sont de permettre au joueur de comprendre :
 
 #### Références
 
-- Monsieur Romain
+- Monsieur Romain Boully, responsable du service audit interne de l'Unistra
 
 ### Description des fonctionnalités
 
