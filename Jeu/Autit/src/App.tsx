@@ -427,7 +427,7 @@ function App() {
                 nodeRefs.current[node] = el;
               }}
             >
-              {iconMap[node]} {required(node, difficulty)}
+              {iconMap[node]}
             </button>
           </div>
         </>
