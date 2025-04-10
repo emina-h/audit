@@ -222,19 +222,9 @@ function App() {
 
   return (
     <div className="container" ref={containerRef}>
-      <div
-        style={{
-          position: "absolute",
-          top: 10,
-          left: 10,
-          backgroundColor: "rgba(0, 0, 0, 0.5)",
-          color: "white",
-          padding: "8px 12px",
-          borderRadius: "8px",
-          fontSize: "16px",
-        }}
-      >
-        Compétence : {competence}
+      <div className="content-state">
+        <div className="competence">Compétence : {competence}</div>
+        <div className="reussite">Réussite : {moy}</div>
       </div>
 
       <div className="content-btn-help">
