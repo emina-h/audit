@@ -266,7 +266,7 @@ function App() {
       </div>
       <div className="content-state">
         <div className="competence">Compétence : {competence}</div>
-        <div className="reussite">Réussite : {moy}</div>
+        <div className="reussite">Réussite : {moy} %</div>
       </div>
 
       <div className="content-btn-help">
@@ -277,6 +277,10 @@ function App() {
 
       {showHelp && (
         <div className="content-help">
+          <p>
+            <div className="question-marks icon-spe">{"?"}</div> : Suspicion,
+            plus il y en plus la santé du service est critique
+          </p>
           <p>
             <FaChalkboardTeacher className="icon-large" /> : Services
             pédagogiques et académiques
@@ -348,9 +352,15 @@ function App() {
       {nodes.map((node) => (
         <>
           <div key={node} style={{ position: "absolute" }} className={node}>
-            <div className="question-marks">
-              {strPI(node, clickedNodes[node])}
+            <div className="indicators">
+              <span className="question-marks">
+                {strPI(node, clickedNodes[node])}
+              </span>
+              <span className="competence-marks">
+                {str_competence(node, clickedNodes[node])}
+              </span>
             </div>
+
             <button
               className={`btn`}
               onClick={() => handleClick(node)}
@@ -359,7 +369,7 @@ function App() {
                 nodeRefs.current[node] = el;
               }}
             >
-              {iconMap[node]} {str_competence(node, clickedNodes[node])}
+              {iconMap[node]}
             </button>
           </div>
         </>
@@ -386,7 +396,6 @@ function str_competence(n: NodeId, alreadyClicked: boolean) {
   } else {
     let texte = "";
     if (nodes_displayed_competence.get(n) === true) {
-      texte += ": ";
       texte += required(n, difficulty).toString();
     }
     return texte;
