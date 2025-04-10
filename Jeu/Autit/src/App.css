@@ -7,14 +7,18 @@
   --line: 1px;
   --color: rgba(255, 255, 255, 0.2);
 
-  background-image: linear-gradient(-90deg,
+  background-image: linear-gradient(
+      -90deg,
       transparent calc(var(--gap) - var(--line)),
       var(--color) calc(var(--gap) - var(--line) + 1px),
-      var(--color) var(--gap)),
-    linear-gradient(0deg,
+      var(--color) var(--gap)
+    ),
+    linear-gradient(
+      0deg,
       transparent calc(var(--gap) - var(--line)),
       var(--color) calc(var(--gap) - var(--line) + 1px),
-      var(--color) var(--gap));
+      var(--color) var(--gap)
+    );
   background-size: var(--gap) var(--gap);
 }
 
@@ -27,25 +31,27 @@
   z-index: 1;
   border-radius: 100%;
   color: #be95c4;
-  box-shadow: 0 0.4rem #dfd9d9;
+  box-shadow: 0 0.4rem #9d9797;
   cursor: pointer;
 }
 
 .btn:active {
   color: white;
-  box-shadow: 0 0.2rem #dfd9d9;
+  box-shadow: 0 0.2rem #5e548e;
   transform: translateY(0.2rem);
 }
 
 .btn:hover:not(:disabled) {
   background: #be95c4;
   color: white;
-  text-shadow: 0 0.1rem #bcb4b4;
+  box-shadow: 0 0.4rem #5e548e;
 }
 
 .btn:disabled {
   cursor: auto;
-  color: grey;
+  background-color: #40916c;
+  box-shadow: 0 0.4rem #1b4332;
+  color: #081c15;
 }
 
 .finance {
@@ -167,7 +173,6 @@
 }
 
 .competence {
-  margin-right: 5px;
   background-color: #646464;
   color: white;
   padding: 8px 12px;
@@ -177,13 +182,13 @@
 }
 
 .credibilite {
-  margin-left: 5px;
-  margin-right: 5px;
+  margin-left: 15px;
   background-color: #646464;
   color: white;
   padding: 8px 12px;
   border-radius: 8px;
   font-size: 16px;
+  font-weight: bold;
 }
 
 .reussite {
@@ -221,7 +226,7 @@
 }
 
 .btn-help:hover {
-  background-color: #5e548e;
+  background-color: #be95c4;
 }
 
 .btn-help:active {
