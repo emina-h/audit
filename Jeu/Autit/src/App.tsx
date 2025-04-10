@@ -113,6 +113,7 @@ const iconMap: Record<NodeId, JSX.Element> = {
 };
 
 function App() {
+  const [showHelp, setShowHelp] = useState(false);
   const [competence, setCompetence] = useState(3);
   const containerRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<Record<NodeId, HTMLButtonElement | null>>({} as any);
@@ -198,11 +199,68 @@ function App() {
         <div className="reussite">Réussite : {moy}</div>
       </div>
 
-      <div className="content-help">
-        <button className="help">
+      <div className="content-btn-help">
+        <button className="btn-help" onClick={() => setShowHelp(!showHelp)}>
           <FaInfoCircle />
         </button>
       </div>
+
+      {showHelp && (
+        <div className="content-help">
+          <p>
+            <FaChalkboardTeacher className="icon-large" /> : Services
+            pédagogiques et académiques
+          </p>
+          <p>
+            <FaMoneyBillWave className="icon-large" /> : Service financier et
+            budget
+          </p>
+          <p>
+            <FaUserTie className="icon-large" /> : Service administratifs
+          </p>
+          <p>
+            <FaUsersCog className="icon-large" /> : Service des ressources
+            humaines
+          </p>
+          <p>
+            <FaBalanceScale className="icon-large" /> : Service de l'égalité
+            homme femme
+          </p>
+          <p>
+            <FaHandshake className="icon-large" /> : Service des relations
+            internationales
+          </p>
+          <p>
+            <FaMicroscope className="icon-large" /> : Service de recherche et
+            laboratoires
+          </p>
+          <p>
+            <FaLeaf className="icon-large" /> : Service du développement durable
+            et responsabilité sociétale
+          </p>
+          <p>
+            <FaLaptop className="icon-large" /> : Service Informatique
+          </p>
+          <p>
+            <FaChalkboardTeacher className="icon-large" /> : Service
+            pédagogiques et académiques
+          </p>
+          <p>
+            <FaPaintBrush className="icon-large" /> : Serivce culture
+          </p>
+          <p>
+            <FaUserGraduate className="icon-large" /> : Service de la vie
+            étudiante
+          </p>
+          <p>
+            <FaDumbbell className="icon-large" /> : Service sport universitaire
+          </p>
+          <p>
+            <FaHeartbeat className="icon-large" /> : Service de santé
+            universitaire
+          </p>
+        </div>
+      )}
 
       <svg className="connections">
         {lines.map((line, i) => (

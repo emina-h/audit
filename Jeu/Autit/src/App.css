@@ -1,8 +1,25 @@
 .container {
   width: 100vw;
   height: 100vh;
-  background-color: rgb(20, 19, 28);
   position: relative;
+  background-color: #14131c;
+  --gap: 5em;
+  --line: 1px;
+  --color: rgba(255, 255, 255, 0.2);
+
+  background-image: linear-gradient(
+      -90deg,
+      transparent calc(var(--gap) - var(--line)),
+      var(--color) calc(var(--gap) - var(--line) + 1px),
+      var(--color) var(--gap)
+    ),
+    linear-gradient(
+      0deg,
+      transparent calc(var(--gap) - var(--line)),
+      var(--color) calc(var(--gap) - var(--line) + 1px),
+      var(--color) var(--gap)
+    );
+  background-size: var(--gap) var(--gap);
 }
 
 .btn {
@@ -13,7 +30,7 @@
   font-size: 2rem;
   z-index: 1;
   border-radius: 100%;
-  color: lightcoral;
+  color: #be95c4;
   box-shadow: 0 0.4rem #dfd9d9;
   cursor: pointer;
 }
@@ -25,7 +42,7 @@
 }
 
 .btn:hover:not(:disabled) {
-  background: lightcoral;
+  background: #be95c4;
   color: white;
   text-shadow: 0 0.1rem #bcb4b4;
 }
@@ -138,7 +155,7 @@
   font-size: 16px;
 }
 
-.content-help {
+.content-btn-help {
   position: absolute;
   right: 10px;
   top: 10px;
@@ -146,25 +163,53 @@
   height: auto;
 }
 
-.help {
+.btn-help {
   background-color: rgba(100, 100, 100, 0.5);
   border-radius: 8px;
   border-style: none;
   box-sizing: border-box;
   color: #ffffff;
   cursor: pointer;
-  padding: 25px 25px;
+  padding: 25px 25px 20px 25px;
   text-align: center;
   transition: color 100ms;
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
+  font-size: 1.5rem;
 }
 
-.help:hover {
-  background-color: #f082ac;
+.btn-help:hover {
+  background-color: #5e548e;
 }
 
-.help:active {
-  background-color: #f082ac;
+.btn-help:active {
+  background-color: #5e548e;
+}
+
+.content-help {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: fit-content;
+  height: auto;
+  background-color: rgb(231, 231, 231);
+  border: 6px solid #5e548e;
+  padding: 80px;
+  z-index: 2;
+  border-radius: 50px;
+}
+
+.content-help p {
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  line-height: 2em;
+}
+
+.icon-large {
+  font-size: 1.5em;
+  vertical-align: middle;
+  margin-right: 5px;
 }
