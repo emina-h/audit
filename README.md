@@ -7,13 +7,6 @@
   - lien 2
   - ...
 
-## Instructions de fork :
-
-- forker ce dépôt
-- le nommer du code complet du groupe t4
-- ajouter le lien dans le doc des groupes
-- supprimer les instructions de fork du README.md
-
 ## Présentation du projet
 
 ### Autit
@@ -22,21 +15,29 @@ Un simulateur d'auditeur interne qui simule l'audit complet d'une grande organis
 
 ### Captures d'écran
 
-...
+![screenshot](./img/Capture%20d’écran_2025-04-10_17-18-10.png)
 
 ### Procédures d'installation et d'exécution
 
 - cloner le projet
-- aller dans Projet/Jeu/Autit
-- $ npm install
-- $ npm run dev
+
+```
+$ cd Projet/Jeu/Autit
+$ npm install
+$ npm run dev
+```
+
 - aller à http://localhost:5174/
 
 ## Cahier des charges
 
 Pour un exemple de ce qui est attenu, voir https://gitlab.unistra.fr/T234/t4-exemple
 
+Ce cahier des charges n'est pas rigide. Laissez parler votre créativité et ajustez/ajoutez des choses si l'envi vous viens.
+
 ### Objectifs pédagogiques
+
+Les objectifs pédagogiques sont de permettre au joueur de comprendre :
 
 - **Le concept de planification d'audit**
 
@@ -44,12 +45,14 @@ Pour un exemple de ce qui est attenu, voir https://gitlab.unistra.fr/T234/t4-exe
 
 #### Objectifs pédagogiques avancés
 
-- **L'importance de la planification d'audit**
+- **L'importance de l'image d'un auditeur au sein d'une entreprise**
 
-  Pour faire l'audit d'une grande organisation , un nouvel auditeur ne peut se permettre d'aller demander toutes choses au risque d'avoir de fausses informations et de donc produire un mauvais rapport.
-  Ainsi il faut pouvoir se créer une image de confiance et compétence au sein de l'entrerpise pour facilemement briser la glace avec les collèques des différents pôles et ainsi d'avoir des informations de qualités résultant en un rapport de qualité
+  Pour faire l'audit d'une grande organisation , un nouvel auditeur ne peut se permettre d'aller demander toutes choses à ui que se soit au risque d'avoir de fausses informations et de donc produire un mauvais rapport.
+  Ainsi il faut pouvoir se créer une image de confiance et de compétence au sein de l'entrerpise pour facilemement briser la glace avec les collèques des différents pôles et ainsi d'avoir des informations de qualités résultant en un rapport de qualité.
 
 #### Références
+
+- Monsieur Romain Boully, responsable du service audit interne de l'Unistra
 
 ### Description des fonctionnalités
 
@@ -66,30 +69,35 @@ Ton **objectif est** :
 
 - Avoir les meilleurs stats en ayant fait l'audit de toute l'entreprie
 
-Chaques pôle à auditer te rapporte des **récompenses** (pts de compétence et/ou crédibilité) si tu réussi ton audit et des malus si tu le rate.
+Chaques pôle à auditer te rapporte des **récompenses** (pts de compétence et/ou crédibilité) si tu réussi ton audit et des **malus** si tu le rate.
 
-**Réussir un audit** signifit que tes stats sont assez hautes pour attaquer un pôle. Moins le %tage de santé d'un pôle est haut, plus les requis sont conséquents mais meilleure est la récompense ( mais tu ne voit pas la santé des pôle, se sera ta chance qui jouera et les "?" aussi t'indiqueront les pôles qui puent)
+**Réussir un audit** signifit que tes stats sont assez hautes pour attaquer un pôle. Moins le pourcentage de santé d'un pôle est haut, plus les requis sont conséquents mais meilleure est la récompense ( mais tu ne voit pas la santé des pôle, se sera ta chance qui jouera et des indices aussi t'indiqueront les pôles qui ne vont pas bien).
 
 **Rater un audit** signifit que tes stats ne correspondent pas aux requis. Tu reçois donc un/des malus en crédibilité/compétence
 
-**(Attaquer) Auditer un pôle** rélève (ou pas) des suspicions sur l'état des pôles adjacents en fonction de son état de santé. On peut donc deviner quel pôle ne va pas bien et qu'il faudra l'auditer MAIS pour le faire , il nous faudra monter en stats.
+**(Attaquer) Auditer un pôle** rélève (ou pas) des suspicions sur l'état des pôles adjacents en fonction de son état de santé. On peut donc deviner quel pôle ne va pas bien et qu'il faudra l'auditer MAIS pour le faire , il nous faudra monter en stats. C'est comme s'il faut que notre personnage ai le niveau nécéssaire pour attaquer un boss
 
 ### Scénarios
 
-1. l'oganisation générée a de bonne stats déjà de base. Le joueur ne peux donc pas augmenter ses propres stats et en fin de partie, fini par avoir peu de points de compétences et crédibilités
-2. l'organisation générée va totalement mal. Ainsi le joueur ne peut auditer qui que se soit
+Les sénarios sont enfiate les situation de gameplay possibles dans votre jeu. Voici deux scénarios auxquels nous avons pensé :
+
+1. l'oganisation générée a déjà un bon état de base (la santée de chaques pôle est haute). Le joueur ne peux donc pas augmenter ses propres stats et en fin de partie, fini par avoir peu de points de compétences et crédibilités => le joueur est un auditeur médiocre
+2. l'organisation générée va totalement mal (la santée de chaques pôle est basse). Ainsi le joueur ne peut auditer qui que se soit et fini par être viré car il produit des rapports falsifiés.
+
+Imaginez en d'autres si vous avez de l'inspiration
 
 ### Actions du joueur
 
-- cliquer sur un pôle pour effectuer son audit
+**Vous êtes libres de choisir**
 
 ### Contraintes de développement
 
-Aucune contraint particulière , vous etes **libre**
+**Vous êtes libres de choisir**
 
 ### Fonctionnalités et scénarios avancés
 
-- Carte spécial move "Pré-audit" pour voir le %tage de santé d'un pôle à l'avance
+**Fonctionnalités :**
 
-- Système de niveau avec difficultés : Facile , Hard
-- Barre de progession
+- Capacité spécial "Pré-audit" pour voir le pourcentage de santé d'un pôle à l'avance
+- Système de niveau avec difficultés : Facile , Moyen , Hard
+- Stats du joueur affichées avec une(des) jauge(s)
