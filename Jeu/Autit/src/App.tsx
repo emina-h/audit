@@ -154,7 +154,7 @@ function App() {
           if (nb < Math.floor((100 - diff) / 20)) {
             nb_pi.set(target, nb + 1);
           }
-          temp.push(target)
+          temp.push(target);
         } else if (target === n && !clickedNodes[target]) {
           // source correspond à n
           const diff = difficulty.get(source) ?? 0; // difficulty[source]
@@ -163,13 +163,17 @@ function App() {
           if (nb < Math.floor((100 - diff) / 20)) {
             nb_pi.set(source, nb + 1);
           }
-          temp.push(source)
+          temp.push(source);
         }
       });
 
-      console.log(temp)
+      console.log(temp);
       for (const key of nodes) {
-        if (!temp.includes(key) && (Math.floor(Math.random() * 101) < 60) && !clickedNodes[key]) {
+        if (
+          !temp.includes(key) &&
+          Math.floor(Math.random() * 101) < 60 &&
+          !clickedNodes[key]
+        ) {
           const diff = difficulty.get(key) ?? 0; // difficulty[source]
           const nb = nb_pi.get(key) ?? 0;
 
@@ -182,6 +186,7 @@ function App() {
       nb_pi.set(n, Number(nb_pi.get(n)) > 1 ? Number(nb_pi.get(n)) - 1 : 0);
       // Marque le bouton comme cliqué
       setClickedNodes((prev) => ({ ...prev, [n]: true }));
+      // Met à jour la couleur du bouton
     } else {
       setCompetence(competence - give_malus(n));
     }
