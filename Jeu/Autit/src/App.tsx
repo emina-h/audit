@@ -14,6 +14,7 @@ import {
   FaUserGraduate,
   FaDumbbell,
   FaHeartbeat,
+  FaLaptop,
 } from "react-icons/fa";
 
 type NodeId =
@@ -103,7 +104,7 @@ const iconMap: Record<NodeId, JSX.Element> = {
   relations: <FaHandshake />,
   recherche: <FaMicroscope />,
   devdur: <FaLeaf />,
-  info: <FaInfoCircle />,
+  info: <FaLaptop />,
   pedagogique: <FaChalkboardTeacher />,
   culture: <FaPaintBrush />,
   vie_etu: <FaUserGraduate />,
@@ -123,11 +124,11 @@ function App() {
   for (const value of difficulty.values()) {
     temp += value;
   }
-  let moy = Math.ceil(temp / difficulty.size)
+  let moy = Math.ceil(temp / difficulty.size);
 
   const handleClick = (n: NodeId) => {
     if (competence >= required_competance(n)) {
-      setCompetence(competence + 1)
+      setCompetence(competence + 1);
 
       // Parcourir les connections
       connections.forEach(([source, target]: [NodeId, NodeId]) => {
@@ -139,8 +140,7 @@ function App() {
           if (nb < Math.floor((100 - diff) / 20)) {
             nb_pi.set(target, nb + 1);
           }
-        }
-        else if (target === n) {
+        } else if (target === n) {
           // source correspond à n
           const diff = difficulty.get(source) ?? 0; // difficulty[source]
           const nb = nb_pi.get(source) ?? 0;
@@ -151,11 +151,10 @@ function App() {
         }
       });
       const diffn = difficulty.get(n) ?? 0;
-      difficulty.set(n, (diffn + 20) < 100 ? diffn + 20 : 100)
-      nb_pi.set(n, Number(nb_pi.get(n)) > 1 ? Number(nb_pi.get(n)) - 1 : 0)
-    }
-    else {
-      setCompetence(competence - give_malus(n))
+      difficulty.set(n, 100);
+      nb_pi.set(n, Number(nb_pi.get(n)) > 1 ? Number(nb_pi.get(n)) - 1 : 0);
+    } else {
+      setCompetence(competence - give_malus(n));
     }
   };
 
@@ -194,30 +193,17 @@ function App() {
 
   return (
     <div className="container" ref={containerRef}>
-      <div style={{
-        position: "absolute",
-        top: 10,
-        left: 10,
-        backgroundColor: "rgba(0, 0, 0, 0.5)",
-        color: "white",
-        padding: "8px 12px",
-        borderRadius: "8px",
-        fontSize: "16px"
-      }}>
-        Compétence : {competence}
+      <div className="content-state">
+        <div className="competence">Compétence : {competence}</div>
+        <div className="reussite">Réussite : {moy}</div>
       </div>
-      <div style={{
-        position: "absolute",
-        top: 10,
-        left: 150,
-        backgroundColor: "rgba(0, 0, 0, 0.5)",
-        color: "white",
-        padding: "8px 12px",
-        borderRadius: "8px",
-        fontSize: "16px"
-      }}>
-        Réussite : {moy}
+
+      <div className="content-help">
+        <button className="help">
+          <FaInfoCircle />
+        </button>
       </div>
+
       <svg className="connections">
         {lines.map((line, i) => (
           <line
@@ -245,9 +231,8 @@ function App() {
             {iconMap[node]} {strPI(node)}
           </button>
         </>
-      ))
-      }
-    </div >
+      ))}
+    </div>
   );
 }
 
@@ -256,12 +241,12 @@ function capitalize(str: string) {
 }
 
 function strPI(n: NodeId) {
-  let r = ""
+  let r = "";
   const count = nb_pi.get(n) ?? 0; // default to 0 if undefined
   for (let i = 0; i < count; i++) {
     r += "?";
   }
-  return r
+  return r;
 }
 
 function required_competance(id: NodeId) {
