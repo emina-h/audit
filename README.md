@@ -26,6 +26,12 @@ Un simulateur d'auditeur interne qui simule l'audit complet d'une grande organis
 
 ### Procédures d'installation et d'exécution
 
+- cloner le projet
+- aller dans Projet/Jeu/Autit
+- $ npm install
+- $ npm run dev
+- aller à http://localhost:5174/
+
 ## Cahier des charges
 
 Pour un exemple de ce qui est attenu, voir https://gitlab.unistra.fr/T234/t4-exemple
@@ -83,4 +89,7 @@ Aucune contraint particulière , vous etes **libre**
 
 ### Fonctionnalités et scénarios avancés
 
-- spécial move "Pré-audit" pour voir le %tage de santé d'un pôle à l'avance
+- Carte spécial move "Pré-audit" pour voir le %tage de santé d'un pôle à l'avance
+
+- Système de niveau avec difficultés : Facile , Hard
+- Barre de progession

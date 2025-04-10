@@ -172,7 +172,7 @@ function App() {
           if (nb < Math.floor((100 - diff) / 20)) {
             nb_pi.set(target, nb + 1);
           }
-          temp.push(target)
+          temp.push(target);
         } else if (target === n && !clickedNodes[target]) {
           // source correspond à n
           const diff = difficulty.get(source) ?? 0; // difficulty[source]
@@ -181,13 +181,17 @@ function App() {
           if (nb < Math.floor((100 - diff) / 20)) {
             nb_pi.set(source, nb + 1);
           }
-          temp.push(source)
+          temp.push(source);
         }
       });
 
-      console.log(temp)
+      console.log(temp);
       for (const key of nodes) {
-        if (!temp.includes(key) && (Math.floor(Math.random() * 101) < 60) && !clickedNodes[key]) {
+        if (
+          !temp.includes(key) &&
+          Math.floor(Math.random() * 101) < 60 &&
+          !clickedNodes[key]
+        ) {
           const diff = difficulty.get(key) ?? 0; // difficulty[source]
           const nb = nb_pi.get(key) ?? 0;
 
@@ -240,6 +244,10 @@ function App() {
 
   return (
     <div className="container" ref={containerRef}>
+      <div className="logo">
+        <img src="src/assets/logo2.png" />
+        <span>Autit</span>
+      </div>
       <div className="content-state">
         <div className="competence">Compétence : {competence}</div>
         <div className="credibilite">Crédibilité : {credibilite}</div>
@@ -317,8 +325,7 @@ function App() {
             y1={line.y1}
             x2={line.x2}
             y2={line.y2}
-            stroke="white"
-            strokeWidth="2"
+            className="line"
           />
         ))}
       </svg>
