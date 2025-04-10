@@ -120,6 +120,15 @@ function App() {
     { x1: number; y1: number; x2: number; y2: number }[]
   >([]);
 
+  // useState pour les nodes cliqués
+  const [clickedNodes, setClickedNodes] = useState<Record<NodeId, boolean>>(
+    () =>
+      Object.fromEntries(nodes.map((n) => [n, false])) as Record<
+        NodeId,
+        boolean
+      >
+  );
+
   let temp = 0;
   for (const value of difficulty.values()) {
     temp += value;
@@ -127,6 +136,9 @@ function App() {
   let moy = Math.ceil(temp / difficulty.size);
 
   const handleClick = (n: NodeId) => {
+    // Empêche le double-clic
+    if (clickedNodes[n]) return;
+
     if (competence >= required_competance(n)) {
       setCompetence(competence + 1);
 
@@ -151,11 +163,14 @@ function App() {
         }
       });
       const diffn = difficulty.get(n) ?? 0;
-      difficulty.set(n, 100);
+      difficulty.set(n, diffn + 20 < 100 ? diffn + 20 : 100);
       nb_pi.set(n, Number(nb_pi.get(n)) > 1 ? Number(nb_pi.get(n)) - 1 : 0);
     } else {
       setCompetence(competence - give_malus(n));
     }
+
+    // Marque le bouton comme cliqué
+    setClickedNodes((prev) => ({ ...prev, [n]: true }));
   };
 
   // Met à jour les lignes à chaque render ou resize
@@ -193,15 +208,33 @@ function App() {
 
   return (
     <div className="container" ref={containerRef}>
-      <div className="content-state">
-        <div className="competence">Compétence : {competence}</div>
-        <div className="reussite">Réussite : {moy}</div>
+      <div
+        style={{
+          position: "absolute",
+          top: 10,
+          left: 10,
+          backgroundColor: "rgba(0, 0, 0, 0.5)",
+          color: "white",
+          padding: "8px 12px",
+          borderRadius: "8px",
+          fontSize: "16px",
+        }}
+      >
+        Compétence : {competence}
       </div>
-
-      <div className="content-help">
-        <button className="help">
-          <FaInfoCircle />
-        </button>
+      <div
+        style={{
+          position: "absolute",
+          top: 10,
+          left: 150,
+          backgroundColor: "rgba(0, 0, 0, 0.5)",
+          color: "white",
+          padding: "8px 12px",
+          borderRadius: "8px",
+          fontSize: "16px",
+        }}
+      >
+        Réussite : {moy}
       </div>
 
       <svg className="connections">
@@ -224,6 +257,7 @@ function App() {
             key={node}
             className={`btn ${node}`}
             onClick={() => handleClick(node)}
+            disabled={clickedNodes[node]}
             ref={(el) => {
               nodeRefs.current[node] = el;
             }}
