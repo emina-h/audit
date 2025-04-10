@@ -159,69 +159,77 @@ function App() {
     if (clickedNodes[n]) return;
     let temp: NodeId[] = [n];
 
-    let nb =
-      (competence - required(n, difficulty)) * 9 > 0
-        ? 95
-        : 90 - (required(n, difficulty) - competence) * 9 + 5;
-    if (Math.floor(Math.random() * 101) < nb) {
-      toast.success("Audit réalisé avec succès !", {
+    if ((required(n, difficulty) - competence) >= 5) {
+      toast.error("Audit impossible ! Compétences trop faibles pour cet audit", {
         position: "top-center",
         autoClose: 2000,
       });
-      setCompetence(competence + 1);
+    }
+    else {
+      let nb =
+        (competence - required(n, difficulty)) * (94 / 4) > 0
+          ? 98
+          : 94 - (required(n, difficulty) - competence) * (94 / 4) + 2;
+      if (Math.floor(Math.random() * 101) < nb) {
+        toast.success("Audit réalisé avec succès ! Votre compétence a augmenté", {
+          position: "top-center",
+          autoClose: 2000,
+        });
+        setCompetence(competence + 1);
 
-      // Parcourir les connections
-      connections.forEach(([source, target]: [NodeId, NodeId]) => {
-        if (source === n && !clickedNodes[source]) {
-          // source correspond à n
-          const diff = difficulty.get(target) ?? 0; // difficulty[target]
-          const nb = nb_pi.get(target) ?? 0;
+        // Parcourir les connections
+        connections.forEach(([source, target]: [NodeId, NodeId]) => {
+          if (source === n && !clickedNodes[source]) {
+            // source correspond à n
+            const diff = difficulty.get(target) ?? 0; // difficulty[target]
+            const nb = nb_pi.get(target) ?? 0;
 
-          if (nb < Math.floor((100 - diff) / 20)) {
-            nb_pi.set(target, nb + 1);
+            if (nb < Math.floor((100 - diff) / 20)) {
+              nb_pi.set(target, nb + 1);
+            }
+            temp.push(target);
+            nodes_displayed_competence.set(target, true);
+          } else if (target === n && !clickedNodes[target]) {
+            // source correspond à n
+            const diff = difficulty.get(source) ?? 0; // difficulty[source]
+            const nb = nb_pi.get(source) ?? 0;
+
+            if (nb < Math.floor((100 - diff) / 20)) {
+              nb_pi.set(source, nb + 1);
+            }
+            temp.push(source);
+            nodes_displayed_competence.set(source, true);
           }
-          temp.push(target);
-          nodes_displayed_competence.set(target, true);
-        } else if (target === n && !clickedNodes[target]) {
-          // source correspond à n
-          const diff = difficulty.get(source) ?? 0; // difficulty[source]
-          const nb = nb_pi.get(source) ?? 0;
+        });
 
-          if (nb < Math.floor((100 - diff) / 20)) {
-            nb_pi.set(source, nb + 1);
+        for (const key of nodes) {
+          if (
+            !temp.includes(key) &&
+            Math.floor(Math.random() * 101) < 60 &&
+            !clickedNodes[key]
+          ) {
+            const diff = difficulty.get(key) ?? 0; // difficulty[source]
+            const nb = nb_pi.get(key) ?? 0;
+
+            if (nb < Math.floor((100 - diff) / 20)) {
+              nb_pi.set(key, nb + 1);
+            }
           }
-          temp.push(source);
-          nodes_displayed_competence.set(source, true);
         }
-      });
-
-      for (const key of nodes) {
-        if (
-          !temp.includes(key) &&
-          Math.floor(Math.random() * 101) < 60 &&
-          !clickedNodes[key]
-        ) {
-          const diff = difficulty.get(key) ?? 0; // difficulty[source]
-          const nb = nb_pi.get(key) ?? 0;
-
-          if (nb < Math.floor((100 - diff) / 20)) {
-            nb_pi.set(key, nb + 1);
-          }
-        }
+        difficulty.set(n, 100);
+        nb_pi.set(n, Number(nb_pi.get(n)) > 1 ? Number(nb_pi.get(n)) - 1 : 0);
+        // Marque le bouton comme cliqué
+        setClickedNodes((prev) => ({ ...prev, [n]: true }));
+        // Met à jour la couleur du bouton
+      } else {
+        setCompetence(
+          competence - give_malus(n) >= 0 ? competence - give_malus(n) : 0
+        );
+        toast.error("Audit raté ! Votre compétence a baissé", {
+          position: "top-center",
+          autoClose: 2000,
+        });
       }
-      difficulty.set(n, 100);
-      nb_pi.set(n, Number(nb_pi.get(n)) > 1 ? Number(nb_pi.get(n)) - 1 : 0);
-      // Marque le bouton comme cliqué
-      setClickedNodes((prev) => ({ ...prev, [n]: true }));
-      // Met à jour la couleur du bouton
-    } else {
-      setCompetence(
-        competence - give_malus(n) >= 0 ? competence - give_malus(n) : 0
-      );
-      toast.error("Audit raté !", {
-        position: "top-center",
-        autoClose: 2000,
-      });
     }
   };
 
@@ -383,8 +391,10 @@ function strPI(n: NodeId, b: boolean) {
   let r = "";
   if (!b) {
     const count = nb_pi.get(n) ?? 0; // default to 0 if undefined
-    for (let i = 0; i < count; i++) {
-      r += "?";
+    if (!nodes_displayed_competence.get(n)) {
+      for (let i = 0; i < count; i++) {
+        r += "?";
+      }
     }
   }
   return r;
@@ -410,9 +420,6 @@ function required(id: NodeId, n: Map<NodeId, number>) {
     return 5;
   }
 
-  if (temp == 100) {
-    return 0;
-  }
   if (temp >= 90) {
     return 1;
   }
