@@ -255,6 +255,7 @@ function App() {
             key={node}
             className={`btn ${node}`}
             onClick={() => handleClick(node)}
+            disabled={clickedNodes[node]}
             ref={(el) => {
               nodeRefs.current[node] = el;
             }}
