@@ -31,8 +31,6 @@ $ npm run dev
 
 ## Cahier des charges
 
-Pour un exemple de ce qui est attenu, voir https://gitlab.unistra.fr/T234/t4-exemple
-
 Ce cahier des charges n'est pas rigide. Laissez parler votre créativité et ajustez/ajoutez des choses si l'envi vous viens.
 
 ### Objectifs pédagogiques

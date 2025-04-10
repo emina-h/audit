@@ -131,6 +131,7 @@ const iconMap: Record<NodeId, JSX.Element> = {
 };
 
 function App() {
+  const [gameEnded, setGameEnded] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
   const [competence, setCompetence] = useState(3);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -152,29 +153,34 @@ function App() {
   for (const value of difficulty.values()) {
     temp += value;
   }
-  let moy = Math.ceil(temp / difficulty.size);
+  let moy = Math.floor(temp / difficulty.size);
 
   const handleClick = (n: NodeId) => {
     // Empêche le double-clic
     if (clickedNodes[n]) return;
     let temp: NodeId[] = [n];
 
-    if ((required(n, difficulty) - competence) >= 5) {
-      toast.error("Audit impossible ! Compétences trop faibles pour cet audit", {
-        position: "top-center",
-        autoClose: 2000,
-      });
-    }
-    else {
+    if (required(n, difficulty) > competence + 4) {
+      toast.error(
+        "Audit impossible ! Compétences trop faibles pour cet audit",
+        {
+          position: "top-center",
+          autoClose: 2000,
+        }
+      );
+    } else {
       let nb =
         (competence - required(n, difficulty)) * (94 / 4) > 0
           ? 98
           : 94 - (required(n, difficulty) - competence) * (94 / 4) + 2;
       if (Math.floor(Math.random() * 101) < nb) {
-        toast.success("Audit réalisé avec succès ! Votre compétence a augmenté", {
-          position: "top-center",
-          autoClose: 2000,
-        });
+        toast.success(
+          "Audit réalisé avec succès ! Votre compétence a augmenté",
+          {
+            position: "top-center",
+            autoClose: 2000,
+          }
+        );
         setCompetence(competence + 1);
 
         // Parcourir les connections
@@ -225,12 +231,14 @@ function App() {
         setCompetence(
           competence - give_malus(n) >= 0 ? competence - give_malus(n) : 0
         );
+        console.log("competence dans handleClick setCompetence" + competence);
         toast.error("Audit raté ! Votre compétence a baissé", {
           position: "top-center",
           autoClose: 2000,
         });
       }
     }
+    console.log("Moyenne dans HangleClick " + moy);
   };
 
   // Met à jour les lignes à chaque render ou resize
@@ -264,7 +272,49 @@ function App() {
     updateLines();
     window.addEventListener("resize", updateLines);
     return () => window.removeEventListener("resize", updateLines);
-  }, [competence]);
+  }, []);
+
+  console.log("competence dans render" + competence);
+  // check ending
+
+  // check si on a audit tt les services
+  if (gameEnded == false && moy == 100) {
+    setGameEnded(true);
+    toast.success("😁 Bravo ! Vous avez terminé le jeu ! 🎉", {
+      position: "top-center",
+      autoClose: 200000,
+    });
+  }
+  // check si on est viré
+  console.log("competence dans handleClick CheckEnding" + competence);
+  if (gameEnded == false && competence == 0) {
+    setGameEnded(true);
+    toast.error("👎 Vous êtes viré !", {
+      position: "top-center",
+      autoClose: 200000,
+    });
+  }
+  // check si on est pas assez compétent pour continuer
+  if (gameEnded == false) {
+    let minDifficulty = 8;
+    for (const key of difficulty.keys()) {
+      if (!clickedNodes[key]) {
+        if (required(key, difficulty) < minDifficulty) {
+          minDifficulty = required(key, difficulty);
+        }
+      }
+    }
+    if (competence + 4 < minDifficulty) {
+      setGameEnded(true);
+      toast.error(
+        "⚠️​ FIN DE PARTIE ! Vous n'avez pas assez de compétence pour continuer ! Rechargez la page pour recommencer",
+        {
+          position: "top-center",
+          autoClose: 200000,
+        }
+      );
+    }
+  }
 
   return (
     <div className="container" ref={containerRef}>
@@ -377,7 +427,7 @@ function App() {
                 nodeRefs.current[node] = el;
               }}
             >
-              {iconMap[node]}
+              {iconMap[node]} {required(node, difficulty)}
             </button>
           </div>
         </>
@@ -462,7 +512,7 @@ function give_malus(id: NodeId) {
     return 0;
   }
   if (diff >= 60) {
-    return 0;
+    return 1;
   }
   if (diff >= 40) {
     return 1;
