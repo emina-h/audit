@@ -139,7 +139,7 @@
 
 .competence {
   margin-right: 5px;
-  background-color: rgba(100, 100, 100, 0.5);
+  background-color: #646464;
   color: white;
   padding: 8px 12px;
   border-radius: 8px;
@@ -148,7 +148,7 @@
 
 .reussite {
   margin-left: 5px;
-  background-color: rgba(100, 100, 100, 0.5);
+  background-color: #646464;
   color: white;
   padding: 8px 12px;
   border-radius: 8px;
@@ -164,7 +164,7 @@
 }
 
 .btn-help {
-  background-color: rgba(100, 100, 100, 0.5);
+  background-color: #646464;
   border-radius: 8px;
   border-style: none;
   box-sizing: border-box;
@@ -196,20 +196,20 @@
   height: auto;
   background-color: rgb(231, 231, 231);
   border: 6px solid #5e548e;
-  padding: 80px;
+  padding: 4rem;
   z-index: 2;
   border-radius: 50px;
 }
 
 .content-help p {
-  font-size: 1.5rem;
+  font-size: 1vw;
   display: flex;
   align-items: center;
   line-height: 2em;
 }
 
 .icon-large {
-  font-size: 1.5em;
+  font-size: 1.5vw;
   vertical-align: middle;
   margin-right: 5px;
 }
