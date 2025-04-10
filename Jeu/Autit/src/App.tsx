@@ -113,7 +113,7 @@ const iconMap: Record<NodeId, JSX.Element> = {
 };
 
 function App() {
-  const [competence, setCompetence] = useState(3);
+  const [competence, setCompetence] = useState(2);
   const containerRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<Record<NodeId, HTMLButtonElement | null>>({} as any);
   const [lines, setLines] = useState<
@@ -138,6 +138,7 @@ function App() {
   const handleClick = (n: NodeId) => {
     // Empêche le double-clic
     if (clickedNodes[n]) return;
+    let temp: NodeId[] = [n];
 
     if (competence >= required_competance(n)) {
       setCompetence(competence + 1);
@@ -152,6 +153,7 @@ function App() {
           if (nb < Math.floor((100 - diff) / 20)) {
             nb_pi.set(target, nb + 1);
           }
+          temp.push(target)
         } else if (target === n && !clickedNodes[target]) {
           // source correspond à n
           const diff = difficulty.get(source) ?? 0; // difficulty[source]
@@ -160,8 +162,21 @@ function App() {
           if (nb < Math.floor((100 - diff) / 20)) {
             nb_pi.set(source, nb + 1);
           }
+          temp.push(source)
         }
       });
+
+      console.log(temp)
+      for (const key of nodes) {
+        if (!temp.includes(key) && (Math.floor(Math.random() * 101) < 60) && !clickedNodes[key]) {
+          const diff = difficulty.get(key) ?? 0; // difficulty[source]
+          const nb = nb_pi.get(key) ?? 0;
+
+          if (nb < Math.floor((100 - diff) / 20)) {
+            nb_pi.set(key, nb + 1);
+          }
+        }
+      }
       difficulty.set(n, 100);
       nb_pi.set(n, Number(nb_pi.get(n)) > 1 ? Number(nb_pi.get(n)) - 1 : 0);
       // Marque le bouton comme cliqué
