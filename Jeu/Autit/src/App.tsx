@@ -63,6 +63,38 @@ const connections: [NodeId, NodeId][] = [
   ["sport", "sante"],
 ];
 
+let difficulty = new Map<NodeId, number>([
+  ["finance", Math.floor(Math.random() * 101)],
+  ["admin", Math.floor(Math.random() * 101)],
+  ["rh", Math.floor(Math.random() * 101)],
+  ["egali", Math.floor(Math.random() * 101)],
+  ["relations", Math.floor(Math.random() * 101)],
+  ["recherche", Math.floor(Math.random() * 101)],
+  ["devdur", Math.floor(Math.random() * 101)],
+  ["info", Math.floor(Math.random() * 101)],
+  ["pedagogique", Math.floor(Math.random() * 101)],
+  ["culture", Math.floor(Math.random() * 101)],
+  ["vie_etu", Math.floor(Math.random() * 101)],
+  ["sport", Math.floor(Math.random() * 101)],
+  ["sante", Math.floor(Math.random() * 101)],
+]);
+
+let nb_pi = new Map<NodeId, number>([
+  ["finance", 0],
+  ["admin", 0],
+  ["rh", 0],
+  ["egali", 0],
+  ["relations", 0],
+  ["recherche", 0],
+  ["devdur", 0],
+  ["info", 0],
+  ["pedagogique", 0],
+  ["culture", 0],
+  ["vie_etu", 0],
+  ["sport", 0],
+  ["sante", 0],
+]);
+
 const iconMap: Record<NodeId, JSX.Element> = {
   finance: <FaMoneyBillWave />,
   admin: <FaUserTie />,
@@ -80,11 +112,52 @@ const iconMap: Record<NodeId, JSX.Element> = {
 };
 
 function App() {
+  const [competence, setCompetence] = useState(3);
   const containerRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<Record<NodeId, HTMLButtonElement | null>>({} as any);
   const [lines, setLines] = useState<
     { x1: number; y1: number; x2: number; y2: number }[]
   >([]);
+
+  let temp = 0;
+  for (const value of difficulty.values()) {
+    temp += value;
+  }
+  let moy = Math.ceil(temp / difficulty.size)
+
+  const handleClick = (n: NodeId) => {
+    if (competence >= required_competance(n)) {
+      setCompetence(competence + 1)
+
+      // Parcourir les connections
+      connections.forEach(([source, target]: [NodeId, NodeId]) => {
+        if (source === n) {
+          // source correspond à n
+          const diff = difficulty.get(target) ?? 0; // difficulty[target]
+          const nb = nb_pi.get(target) ?? 0;
+
+          if (nb < Math.floor((100 - diff) / 20)) {
+            nb_pi.set(target, nb + 1);
+          }
+        }
+        else if (target === n) {
+          // source correspond à n
+          const diff = difficulty.get(source) ?? 0; // difficulty[source]
+          const nb = nb_pi.get(source) ?? 0;
+
+          if (nb < Math.floor((100 - diff) / 20)) {
+            nb_pi.set(source, nb + 1);
+          }
+        }
+      });
+      const diffn = difficulty.get(n) ?? 0;
+      difficulty.set(n, (diffn + 20) < 100 ? diffn + 20 : 100)
+      nb_pi.set(n, Number(nb_pi.get(n)) > 1 ? Number(nb_pi.get(n)) - 1 : 0)
+    }
+    else {
+      setCompetence(competence - give_malus(n))
+    }
+  };
 
   // Met à jour les lignes à chaque render ou resize
   useEffect(() => {
@@ -117,10 +190,34 @@ function App() {
     updateLines();
     window.addEventListener("resize", updateLines);
     return () => window.removeEventListener("resize", updateLines);
-  }, []);
+  }, [competence]);
 
   return (
     <div className="container" ref={containerRef}>
+      <div style={{
+        position: "absolute",
+        top: 10,
+        left: 10,
+        backgroundColor: "rgba(0, 0, 0, 0.5)",
+        color: "white",
+        padding: "8px 12px",
+        borderRadius: "8px",
+        fontSize: "16px"
+      }}>
+        Compétence : {competence}
+      </div>
+      <div style={{
+        position: "absolute",
+        top: 10,
+        left: 150,
+        backgroundColor: "rgba(0, 0, 0, 0.5)",
+        color: "white",
+        padding: "8px 12px",
+        borderRadius: "8px",
+        fontSize: "16px"
+      }}>
+        Réussite : {moy}
+      </div>
       <svg className="connections">
         {lines.map((line, i) => (
           <line
@@ -136,22 +233,84 @@ function App() {
       </svg>
 
       {nodes.map((node) => (
-        <button
-          key={node}
-          className={`btn ${node}`}
-          ref={(el) => {
-            nodeRefs.current[node] = el;
-          }}
-        >
-          {iconMap[node]}
-        </button>
-      ))}
-    </div>
+        <>
+          <button
+            key={node}
+            className={`btn ${node}`}
+            onClick={() => handleClick(node)}
+            ref={(el) => {
+              nodeRefs.current[node] = el;
+            }}
+          >
+            {iconMap[node]} {strPI(node)}
+          </button>
+        </>
+      ))
+      }
+    </div >
   );
 }
 
 function capitalize(str: string) {
   return str.charAt(0).toUpperCase() + str.slice(1).replace(/-/g, " ");
+}
+
+function strPI(n: NodeId) {
+  let r = ""
+  const count = nb_pi.get(n) ?? 0; // default to 0 if undefined
+  for (let i = 0; i < count; i++) {
+    r += "?";
+  }
+  return r
+}
+
+function required_competance(id: NodeId) {
+  const diff = difficulty.get(id);
+
+  if (diff === undefined) {
+    console.error(`Pas de difficulté trouvée pour ${id}`);
+    return 5;
+  }
+
+  if (diff >= 80) {
+    return 0;
+  }
+  if (diff >= 60) {
+    return 1;
+  }
+  if (diff >= 40) {
+    return 2;
+  }
+  if (diff >= 20) {
+    return 3;
+  }
+  if (diff >= 5) {
+    return 4;
+  }
+  return 5;
+}
+
+function give_malus(id: NodeId) {
+  const diff = difficulty.get(id);
+
+  if (diff === undefined) {
+    console.error(`Pas de difficulté trouvée pour ${id}`);
+    return 5;
+  }
+
+  if (diff >= 80) {
+    return 0;
+  }
+  if (diff >= 60) {
+    return 0;
+  }
+  if (diff >= 40) {
+    return 1;
+  }
+  if (diff >= 20) {
+    return 1;
+  }
+  return 2;
 }
 
 export default App;

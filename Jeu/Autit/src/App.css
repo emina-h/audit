@@ -36,56 +36,68 @@
 }
 
 .finance {
-  top: 40%;
-  left: 45%;
+  top: 35%;
+  left: 50%;
 }
+
 .admin {
   top: 25%;
   left: 40%;
 }
+
 .rh {
   top: 20%;
-  left: 60%;
-}
-.egali {
-  top: 10%;
-  left: 70%;
-}
-.relations {
-  top: 20%;
-  left: 70%;
-}
-.recherche {
-  top: 45%;
-  left: 60%;
-}
-.devdur {
-  top: 55%;
   left: 65%;
 }
+
+.egali {
+  top: 10%;
+  left: 80%;
+}
+
+.relations {
+  top: 25%;
+  left: 80%;
+}
+
+.recherche {
+  top: 45%;
+  left: 65%;
+}
+
+.devdur {
+  top: 55%;
+  left: 70%;
+}
+
 .info {
-  top: 60%;
+  top: 55%;
   left: 50%;
 }
+
 .pedagogique {
   top: 65%;
-  left: 40%;
+  left: 35%;
 }
+
 .culture {
   top: 75%;
   left: 45%;
 }
+
 .vie_etu {
   top: 35%;
   left: 30%;
 }
+
 .sport {
-  top: 25%;
-  left: 25%;
+  top: 20%;
+  left: 23%;
 }
+
 .sante {
   top: 40%;
-  left: 20%;
+  left: 15%;
 }
 
 .connections {
