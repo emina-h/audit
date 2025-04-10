@@ -143,7 +143,10 @@ function App() {
     if (clickedNodes[n]) return;
     let temp: NodeId[] = [n];
 
-    let nb = (competence - required(n, difficulty)) * 9 > 0 ? 95 : 90 - (required(n, difficulty) - competence) * 9 + 5;
+    let nb =
+      (competence - required(n, difficulty)) * 9 > 0
+        ? 95
+        : 90 - (required(n, difficulty) - competence) * 9 + 5;
     if (Math.floor(Math.random() * 101) < nb) {
       toast.success("Audit réalisé avec succès !", {
         position: "top-center",
@@ -193,7 +196,9 @@ function App() {
       // Marque le bouton comme cliqué
       setClickedNodes((prev) => ({ ...prev, [n]: true }));
     } else {
-      setCompetence((competence - give_malus(n)) >= 0 ? (competence - give_malus(n)) : 0);
+      setCompetence(
+        competence - give_malus(n) >= 0 ? competence - give_malus(n) : 0
+      );
       toast.error("Audit raté !", {
         position: "top-center",
         autoClose: 2000,
@@ -242,7 +247,7 @@ function App() {
       </div>
       <div className="content-state">
         <div className="competence">Compétence : {competence}</div>
-        <div className="reussite">Réussite : {moy}</div>
+        <div className="reussite">Réussite : {moy} %</div>
       </div>
 
       <div className="content-btn-help">
@@ -253,6 +258,10 @@ function App() {
 
       {showHelp && (
         <div className="content-help">
+          <p>
+            <div className="question-marks icon-spe">{"?"}</div> : Suspicion,
+            plus il y en plus la santé du service est critique
+          </p>
           <p>
             <FaChalkboardTeacher className="icon-large" /> : Services
             pédagogiques et académiques
