@@ -352,9 +352,15 @@ function App() {
       {nodes.map((node) => (
         <>
           <div key={node} style={{ position: "absolute" }} className={node}>
-            <div className="question-marks">
-              {strPI(node, clickedNodes[node])}
+            <div className="indicators">
+              <span className="question-marks">
+                {strPI(node, clickedNodes[node])}
+              </span>
+              <span className="competence-marks">
+                {str_competence(node, clickedNodes[node])}
+              </span>
             </div>
+
             <button
               className={`btn`}
               onClick={() => handleClick(node)}
@@ -363,7 +369,7 @@ function App() {
                 nodeRefs.current[node] = el;
               }}
             >
-              {iconMap[node]} {str_competence(node, clickedNodes[node])}
+              {iconMap[node]}
             </button>
           </div>
         </>
@@ -390,7 +396,6 @@ function str_competence(n: NodeId, alreadyClicked: boolean) {
   } else {
     let texte = "";
     if (nodes_displayed_competence.get(n) === true) {
-      texte += ": ";
       texte += required(n, difficulty).toString();
     }
     return texte;
