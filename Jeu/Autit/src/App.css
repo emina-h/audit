@@ -54,6 +54,16 @@
   color: #081c15;
 }
 
+.question-marks {
+  text-align: center;
+  color: #f5cb5c;
+  filter: drop-shadow(0 0 15px #f5cb5c) drop-shadow(0 0 15px #f5cb5c);
+  font-size: 1.5rem;
+  margin-bottom: 0.3rem;
+  font-weight: 900;
+  z-index: 2;
+}
+
 .finance {
   top: 35%;
   left: 50%;

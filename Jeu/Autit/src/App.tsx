@@ -345,26 +345,26 @@ function App() {
 
       {nodes.map((node) => (
         <>
-          <button
-            key={node}
-            className={`btn ${node}`}
-            onClick={() => handleClick(node)}
-            disabled={clickedNodes[node]}
-            ref={(el) => {
-              nodeRefs.current[node] = el;
-            }}
-          >
-            {iconMap[node]} {strPI(node, clickedNodes[node])}
-          </button>
+          <div key={node} style={{ position: "absolute" }} className={node}>
+            <div className="question-marks">
+              {strPI(node, clickedNodes[node])}
+            </div>
+            <button
+              className={`btn`}
+              onClick={() => handleClick(node)}
+              disabled={clickedNodes[node]}
+              ref={(el) => {
+                nodeRefs.current[node] = el;
+              }}
+            >
+              {iconMap[node]}
+            </button>
+          </div>
         </>
       ))}
       <ToastContainer />
     </div>
   );
-}
-
-function capitalize(str: string) {
-  return str.charAt(0).toUpperCase() + str.slice(1).replace(/-/g, " ");
 }
 
 function strPI(n: NodeId, b: boolean) {
