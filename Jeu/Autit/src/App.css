@@ -31,46 +31,37 @@
   z-index: 1;
   border-radius: 100%;
   color: #be95c4;
-  box-shadow: 0 0.4rem #dfd9d9;
-  transition: background-color 0.3s ease;
+  box-shadow: 0 0.4rem #9d9797;
   cursor: pointer;
 }
 
 .btn:active {
   color: white;
-  box-shadow: 0 0.2rem #dfd9d9;
+  box-shadow: 0 0.2rem #5e548e;
   transform: translateY(0.2rem);
 }
 
 .btn:hover:not(:disabled) {
   background: #be95c4;
   color: white;
-  text-shadow: 0 0.1rem #bcb4b4;
-}
-
-/* Couleurs dynamiques selon le niveau de nb_pi */
-.level-0 {
-  background-color: #fff176 !important;
-} /* Jaune clair */
-.level-1 {
-  background-color: #ffe082 !important;
-}
-.level-2 {
-  background-color: #ffd54f !important;
-}
-.level-3 {
-  background-color: #ffca28 !important;
-}
-.level-4 {
-  background-color: #ffc107 !important;
-}
-.level-5 {
-  background-color: #ffb300 !important;
+  box-shadow: 0 0.4rem #5e548e;
 }
 
 .btn:disabled {
   cursor: auto;
-  color: grey;
+  background-color: #40916c;
+  box-shadow: 0 0.4rem #1b4332;
+  color: #081c15;
+}
+
+.question-marks {
+  text-align: center;
+  color: #f5cb5c;
+  filter: drop-shadow(0 0 15px #f5cb5c) drop-shadow(0 0 15px #f5cb5c);
+  font-size: 1.5rem;
+  margin-bottom: 0.3rem;
+  font-weight: 900;
+  z-index: 2;
 }
 
 .finance {
@@ -146,6 +137,14 @@
   height: 100%;
   pointer-events: none;
   z-index: 0;
+  color: red;
+}
+
+.line {
+  stroke: #5e548e;
+  stroke-width: 2px;
+  filter: drop-shadow(0 0 10px #5e548e) drop-shadow(0 0 15px #5e548e)
+    drop-shadow(0 0 20px #5e548e);
 }
 
 .content-state {
@@ -156,30 +155,66 @@
   height: auto;
   display: flex;
   flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo {
+  width: auto;
+  height: fit-content;
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo img {
+  width: 100px;
+  height: 90px;
+}
+
+.logo span {
+  font-weight: 600;
+  color: #4f4870;
+  font-size: 3rem;
 }
 
 .competence {
-  margin-right: 5px;
   background-color: #646464;
   color: white;
   padding: 8px 12px;
   border-radius: 8px;
   font-size: 16px;
+  font-weight: bold;
+}
+
+.credibilite {
+  margin-left: 15px;
+  background-color: #646464;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
 }
 
 .reussite {
-  margin-left: 5px;
+  margin-left: 15px;
   background-color: #646464;
   color: white;
   padding: 8px 12px;
   border-radius: 8px;
   font-size: 16px;
+  font-weight: bold;
 }
 
 .content-btn-help {
   position: absolute;
-  right: 10px;
-  top: 10px;
+  right: 20px;
+  top: 20px;
   width: auto;
   height: auto;
 }
@@ -201,7 +236,7 @@
 }
 
 .btn-help:hover {
-  background-color: #5e548e;
+  background-color: #be95c4;
 }
 
 .btn-help:active {

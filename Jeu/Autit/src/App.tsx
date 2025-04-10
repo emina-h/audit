@@ -1,5 +1,7 @@
 import { JSX, useEffect, useRef, useState } from "react";
 import "./App.css";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import {
   FaMoneyBillWave,
   FaUserTie,
@@ -141,7 +143,12 @@ function App() {
     if (clickedNodes[n]) return;
     let temp: NodeId[] = [n];
 
-    if (competence >= required_competance(n)) {
+    let nb = (competence - required(n, difficulty)) * 9 > 0 ? 95 : 90 - (required(n, difficulty) - competence) * 9 + 5;
+    if (Math.floor(Math.random() * 101) < nb) {
+      toast.success("Audit réalisé avec succès !", {
+        position: "top-center",
+        autoClose: 2000,
+      });
       setCompetence(competence + 1);
 
       // Parcourir les connections
@@ -167,7 +174,6 @@ function App() {
         }
       });
 
-      console.log(temp);
       for (const key of nodes) {
         if (
           !temp.includes(key) &&
@@ -188,7 +194,11 @@ function App() {
       setClickedNodes((prev) => ({ ...prev, [n]: true }));
       // Met à jour la couleur du bouton
     } else {
-      setCompetence(competence - give_malus(n));
+      setCompetence((competence - give_malus(n)) >= 0 ? (competence - give_malus(n)) : 0);
+      toast.error("Audit raté !", {
+        position: "top-center",
+        autoClose: 2000,
+      });
     }
   };
 
@@ -227,6 +237,10 @@ function App() {
 
   return (
     <div className="container" ref={containerRef}>
+      <div className="logo">
+        <img src="src/assets/logo2.png" />
+        <span>Autit</span>
+      </div>
       <div className="content-state">
         <div className="competence">Compétence : {competence}</div>
         <div className="reussite">Réussite : {moy}</div>
@@ -303,33 +317,33 @@ function App() {
             y1={line.y1}
             x2={line.x2}
             y2={line.y2}
-            stroke="white"
-            strokeWidth="2"
+            className="line"
           />
         ))}
       </svg>
 
       {nodes.map((node) => (
         <>
-          <button
-            key={node}
-            className={`btn ${node}`}
-            onClick={() => handleClick(node)}
-            disabled={clickedNodes[node]}
-            ref={(el) => {
-              nodeRefs.current[node] = el;
-            }}
-          >
-            {iconMap[node]} {strPI(node, clickedNodes[node])}
-          </button>
+          <div key={node} style={{ position: "absolute" }} className={node}>
+            <div className="question-marks">
+              {strPI(node, clickedNodes[node])}
+            </div>
+            <button
+              className={`btn`}
+              onClick={() => handleClick(node)}
+              disabled={clickedNodes[node]}
+              ref={(el) => {
+                nodeRefs.current[node] = el;
+              }}
+            >
+              {iconMap[node]}
+            </button>
+          </div>
         </>
       ))}
+      <ToastContainer />
     </div>
   );
-}
-
-function capitalize(str: string) {
-  return str.charAt(0).toUpperCase() + str.slice(1).replace(/-/g, " ");
 }
 
 function strPI(n: NodeId, b: boolean) {
@@ -343,30 +357,45 @@ function strPI(n: NodeId, b: boolean) {
   return r;
 }
 
-function required_competance(id: NodeId) {
-  const diff = difficulty.get(id);
+function required(id: NodeId, n: Map<NodeId, number>) {
+  const temp = n.get(id);
 
-  if (diff === undefined) {
+  if (temp === undefined) {
     console.error(`Pas de difficulté trouvée pour ${id}`);
     return 5;
   }
 
-  if (diff >= 80) {
+  if (temp == 100) {
     return 0;
   }
-  if (diff >= 60) {
+  if (temp >= 90) {
     return 1;
   }
-  if (diff >= 40) {
+  if (temp >= 80) {
     return 2;
   }
-  if (diff >= 20) {
+  if (temp >= 70) {
     return 3;
   }
-  if (diff >= 5) {
+  if (temp >= 60) {
     return 4;
   }
-  return 5;
+  if (temp >= 50) {
+    return 5;
+  }
+  if (temp >= 40) {
+    return 6;
+  }
+  if (temp >= 30) {
+    return 7;
+  }
+  if (temp >= 20) {
+    return 8;
+  }
+  if (temp >= 10) {
+    return 9;
+  }
+  return 10;
 }
 
 function give_malus(id: NodeId) {
