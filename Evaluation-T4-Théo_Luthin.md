@@ -26,13 +26,13 @@ Les étapes du projet tuteuré T2 sont les suivantes :
 
 # Propositions d'amélioration du cahier des charges
 
-- Proposition 1
-- Proposition 2
+-mettre un peu plus en avant la partie stratégique du jeu
 
 # Propositions d'amélioration du jeu
 
-- Proposition 1
-- Proposition 2
+- Mise en place d'une fenêtre de début du jeu avec par exemple un bouton start 
+- Mise en place d'une fenêtre de fin du jeu avec par exemple un bouton recommencer
+- Mise en place de meilleurs graphismes pour les résultats des audits
 
 ## Grille d'évaluation T2 (à remplir par les membres du groupe T4)
 
@@ -101,7 +101,7 @@ Les étapes du projet tuteuré T2 sont les suivantes :
   - [ ] Julien Gossa est owner du dépôt GIT.
   - [ ] Julien Gossa n'est pas owner du dépôt GIT.
 
-Justifications :
+Justifications : les fichiers sont bien structurés et expliquent bien l'idée du jeu malgré des améliorations possibles
 
 ## Prototype
 - Installation
@@ -125,23 +125,23 @@ Justifications :
   - [ ] J'ai eu de l'intérêt en jouant, mais sans rien apprendre.
   - [ ] Je n'ai pas eu d'intérêt en jouant.
 
-Résumer en une phrase ce que vous avez éventuellement appris :
+Résumer en une phrase ce que vous avez éventuellement appris : j'ai appris le métier d'auditeur et ses coulisses 
 
-Autres justifications :
+Autres justifications : je trouve que le métier d'auditeur est mis en valeur de manière plus simple dans ce jeu, ce qui permet de mieux comprendre le métier d'auditeur
 
 ## Présentation README.md
 
 - Présentation du projet
   - [ ] Cette partie est informative et succincte (1 phrase).
-  - [ ] Cette partie est informative.
+  - [x] Cette partie est informative.
   - [ ] Cette partie n'est pas informative.
 - Captures d'écran
   - [ ] Plusieurs captures d'écran soignées sont données.
-  - [ ] Une capture d'écran est donnée.
+  - [x] Une capture d'écran est donnée.
   - [ ] Aucune capture d'écran n'est donnée.
 - Procédures d'installation et d'exécution
   - [ ] Cette partie est informative et succincte (1 phrase).
-  - [ ] Cette partie est informative.
+  - [x] Cette partie est informative.
   - [ ] Cette partie n'est pas informative.
 
 ## Cahier des charges 
@@ -149,45 +149,45 @@ Autres justifications :
 Pour un exemple de ce qui est attenu, voir https://gitlab.unistra.fr/T234/t4-exemple
 
 - Objectifs pédagogiques
-  - [ ] Cette partie est informative et correspond au style de l'exemple.
+  - [x] Cette partie est informative et correspond au style de l'exemple.
   - [ ] Cette partie est informative.
   - [ ] Cette partie n'est pas informative.
 - Objectifs pédagogiques avancés 
-  - [ ] Cette partie est informative et correspond au style de l'exemple.
+  - [x] Cette partie est informative et correspond au style de l'exemple.
   - [ ] Cette partie est informative.
   - [ ] Cette partie n'est pas informative.
 - Références
   - [ ] Cette partie est informative et correspond au style de l'exemple.
-  - [ ] Cette partie est informative.
+  - [x] Cette partie est informative.
   - [ ] Cette partie n'est pas informative.
 - Description des fonctionnalités (hors interface et actions)
   - [ ] Cette partie est informative et correspond au style de l'exemple.
-  - [ ] Cette partie est informative.
+  - [x] Cette partie est informative.
   - [ ] Cette partie n'est pas informative.
 - Interface
   - [ ] Cette partie est informative et correspond au style de l'exemple.
-  - [ ] Cette partie est informative.
+  - [x] Cette partie est informative.
   - [ ] Cette partie n'est pas informative.
 - Actions du joueur
   - [ ] Cette partie est informative et correspond au style de l'exemple.
-  - [ ] Cette partie est informative.
+  - [x] Cette partie est informative.
   - [ ] Cette partie n'est pas informative.
 - Scénarios
-  - [ ] Cette partie est informative et correspond au style de l'exemple.
+  - [x] Cette partie est informative et correspond au style de l'exemple.
   - [ ] Cette partie est informative.
   - [ ] Cette partie n'est pas informative.
 - Contraintes de développement
   - [ ] Cette partie est informative et correspond au style de l'exemple.
-  - [ ] Cette partie est informative.
+  - [x] Cette partie est informative.
   - [ ] Cette partie n'est pas informative.
 - Fonctionnalités et scénarios avancés
   - [ ] Cette partie est informative et correspond au style de l'exemple.
-  - [ ] Cette partie est informative.
+  - [x] Cette partie est informative.
   - [ ] Cette partie n'est pas informative.
 
 
 ## Résultat T4
-- Total d'item « Excellent » (2 point) : 
-- Total d'item « Satisfaisant » (1 point) : 
-- Total d'item « Insatisfaisant » (0 point) :
-- total des points (sur 50) :
+- Total d'item « Excellent » (2 point) : 11
+- Total d'item « Satisfaisant » (1 point) : 9
+- Total d'item « Insatisfaisant » (0 point) : 0
+- total des points (sur 50) : 31
