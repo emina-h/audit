@@ -44,7 +44,7 @@ $ npm run dev
 
 ## Cahier des charges
 
-Ce cahier des charges n'est pas rigide. Laissez parler votre créativité et ajustez/ajoutez des choses si l'envi vous viens.
+**Ce cahier des charges n'est pas rigide. Laissez parler votre créativité et ajustez/ajoutez des choses si l'envi vous viens.**
 
 ### Objectifs pédagogiques
 
