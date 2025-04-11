@@ -64,8 +64,6 @@ Il est donc essentiel de construire une image professionnelle, inspirant confian
 
 - Monsieur Romain Boully, responsable du service audit interne de l'Unistra
 
-Voici une reformulation professionnelle et claire de la section complète, en gardant l'esprit ludique mais en l'encadrant dans un vocabulaire plus adapté à un cahier des charges :
-
 ### Description des fonctionnalités
 
 #### Concept du jeu
