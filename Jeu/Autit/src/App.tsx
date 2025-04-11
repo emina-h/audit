@@ -324,7 +324,7 @@ function App() {
       </div>
       <div className="content-state">
         <div className="competence">Compétence : {competence}</div>
-        <div className="reussite">Réussite : {moy} %</div>
+        <div className="reussite">Santé globale de l'université : {moy} %</div>
       </div>
 
       <div className="content-btn-help">
