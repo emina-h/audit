@@ -1,11 +1,20 @@
 # T4
 
 - Nom du groupe : Un groupe
-- Membres du groupe : Rakotomahefa Dylan , Paulin Faivre, Nikita Magzoumov
+- Membres du groupe :
+
+  - Rakotomahefa Dylan
+  - Paulin Faivre
+  - Nikita Magzoumov
+
 - Liens vers les évaluations T4 :
-  - lien 1
-  - lien 2
-  - ...
+  - [Alexandru_Vlaicu](./Evaluation-T4-Alexandru_Vlaicu.md)
+  - [Camil_Oussaid](./Evaluation-T4-Camil_Oussaid.md)
+  - [Luka_Moulin](./Evaluation-T4-Luka_Moulin.md)
+  - [Nathan_Schmitt](./Evaluation-T4-Nathan_Schmitt.md)
+  - [Sarah_Wechselgaertner](./Evaluation-T4-Sarah_Wechselgaertner.md)
+  - [Théo_Luthin](./Evaluation-T4-Théo_Luthin.md.md)
+  - [Victor_Sihr](./Evaluation-T4-Victor_Sihr.md)
 
 ## Présentation du projet
 
@@ -25,11 +34,13 @@ Un simulateur d'auditeur interne qui simule l'audit complet d'une grande organis
 $ git clone git@git.unistra.fr:dylan-paulin-nikita/t4.git
 
 $ cd Projet/Jeu/Autit
+
 $ npm install
+
 $ npm run dev
 ```
 
-- aller à http://localhost:5174/
+- aller à http://localhost:5174/ sur un navigateur
 
 ## Cahier des charges
 
