@@ -48,67 +48,93 @@ Ce cahier des charges n'est pas rigide. Laissez parler votre créativité et aju
 
 ### Objectifs pédagogiques
 
-Les objectifs pédagogiques sont de permettre au joueur de comprendre :
+Ce projet a pour objectif de permettre au joueur d’acquérir une compréhension claire des notions suivantes :
 
-- **Le concept de planification d'audit**
-
-  On établis l'ordre dans lequel on passe dans les différents pôle d'une l'entreprise pour s'assurer d'avoir un rapport de qualité
+- **La planification d’un audit**
+  Le joueur apprend à organiser méthodiquement l’ordre de passage dans les différents pôles de l’entreprise, afin de garantir l’exhaustivité et la qualité du rapport d’audit final.
 
 #### Objectifs pédagogiques avancés
 
-- **L'importance de l'image d'un auditeur au sein d'une entreprise**
+- **Comprendre l’importance de l’image de l’auditeur au sein d’une entreprise**
 
-  Pour faire l'audit d'une grande organisation , un nouvel auditeur ne peut se permettre d'aller demander toutes choses à ui que se soit au risque d'avoir de fausses informations et de donc produire un mauvais rapport.
-  Ainsi il faut pouvoir se créer une image de confiance et de compétence au sein de l'entrerpise pour facilemement briser la glace avec les collèques des différents pôles et ainsi d'avoir des informations de qualités résultant en un rapport de qualité.
+Lors d’un audit dans une grande organisation, un nouvel auditeur ne peut pas se permettre de solliciter des informations de manière désordonnée ou auprès de n’importe quel interlocuteur, au risque d’obtenir des données erronées et de compromettre la qualité du rapport final.
+Il est donc essentiel de construire une image professionnelle, inspirant confiance et compétence, afin de faciliter les échanges avec les collaborateurs des différents pôles. Cette posture favorise un climat de coopération, permettant d’obtenir des informations fiables et pertinentes pour produire un rapport d’audit de qualité.
 
 #### Références
 
 - Monsieur Romain Boully, responsable du service audit interne de l'Unistra
 
+Voici une reformulation professionnelle et claire de la section complète, en gardant l'esprit ludique mais en l'encadrant dans un vocabulaire plus adapté à un cahier des charges :
+
 ### Description des fonctionnalités
 
-#### Le concept du jeu
+#### Concept du jeu
 
-Tu incarne un nouvel auditeur dans une grande organisation. Tu dois faire l'audit complet de cette organisation.
+Le joueur incarne un **auditeur débutant** au sein d’une grande organisation. Sa mission est de réaliser un audit complet de l’entreprise, tout en gérant sa progression personnelle.
 
-Tu as donc **2 stats** :
+Deux indicateurs majeurs définissent sa progression :
 
-- points de compétence
-- points de crédibilité dans l'organisation.
+- **Points de compétence**
+- **Points de crédibilité** au sein de l’organisation
 
-Ton **objectif est** :
+##### Objectif principal
 
-- Avoir les meilleurs stats en ayant fait l'audit de toute l'entreprie
+Atteindre les meilleurs scores possibles en compétences et en crédibilité, tout en ayant audité l’ensemble des pôles de l’entreprise.
 
-Chaques pôle à auditer te rapporte des **récompenses** (pts de compétence et/ou crédibilité) si tu réussi ton audit et des **malus** si tu le rate.
+Chaque pôle audité peut :
 
-**Réussir un audit** signifit que tes stats sont assez hautes pour attaquer un pôle. Moins le pourcentage de santé d'un pôle est haut, plus les requis sont conséquents mais meilleure est la récompense ( mais tu ne voit pas la santé des pôle, se sera ta chance qui jouera et des indices aussi t'indiqueront les pôles qui ne vont pas bien).
+- **Récompenser** le joueur (gain de points) si l’audit est réussi
+- **Pénaliser** le joueur (perte de points) si l’audit est échoué
 
-**Rater un audit** signifit que tes stats ne correspondent pas aux requis. Tu reçois donc un/des malus en crédibilité/compétence
+##### Réussir un audit
 
-**(Attaquer) Auditer un pôle** rélève (ou pas) des suspicions sur l'état des pôles adjacents en fonction de son état de santé. On peut donc deviner quel pôle ne va pas bien et qu'il faudra l'auditer MAIS pour le faire , il nous faudra monter en stats. C'est comme s'il faut que notre personnage ai le niveau nécéssaire pour attaquer un boss
+Un audit est considéré comme réussi si les statistiques du joueur atteignent le niveau requis pour "attaquer" un pôle.  
+Plus la **santé** d’un pôle est faible, plus les prérequis sont élevés… mais plus la récompense est importante.
 
-### Scénarios
+> **Remarque** : La santé d’un pôle n’est pas visible directement. Le joueur devra se fier à son intuition, à des indices fournis dans le jeu, ou tenter sa chance.
 
-Les sénarios sont enfiate les situation de gameplay possibles dans votre jeu. Voici deux scénarios auxquels nous avons pensé :
+##### Échouer un audit
 
-1. l'oganisation générée a déjà un bon état de base (la santée de chaques pôle est haute). Le joueur ne peux donc pas augmenter ses propres stats et en fin de partie, fini par avoir peu de points de compétences et crédibilités => le joueur est un auditeur médiocre
-2. l'organisation générée va totalement mal (la santée de chaques pôle est basse). Ainsi le joueur ne peut auditer qui que se soit et fini par être viré car il produit des rapports falsifiés.
+Si les statistiques du joueur sont insuffisantes face aux exigences d’un pôle, l’audit échoue. Le joueur subit alors une ou plusieurs pénalités sur ses points de compétence et/ou de crédibilité.
 
-Imaginez en d'autres si vous avez de l'inspiration
+##### Mécanique d’exploration stratégique
+
+Auditer un pôle permet, selon son état, de révéler des **indices** sur l’état de santé des pôles adjacents.  
+Le joueur peut ainsi déduire quelles zones sont critiques… mais devra s’assurer d’avoir accumulé suffisamment de points pour y accéder.  
+Ce système fonctionne comme une mécanique de type “boss fight” où il faut monter en niveau pour débloquer certaines zones.
+
+---
+
+### Scénarios de gameplay
+
+Voici quelques situations types prévues dans le jeu :
+
+1. **Organisation saine**  
+   L’entreprise générée possède un bon état général (santé élevée des pôles). Le joueur peine à faire monter ses stats car les récompenses sont faibles. Il termine alors avec peu de compétences et de crédibilité, incarnant un auditeur peu performant.
+
+2. **Organisation en crise**  
+   L’entreprise générée est en mauvais état (santé faible partout). Le joueur, incapable d’auditer les pôles sans perdre des points, est contraint de falsifier des rapports. Il finit par être sanctionné ou renvoyé.
+
+> Vous êtes libres d’imaginer d’autres scénarios originaux afin d’enrichir l’expérience de jeu.
+
+---
 
 ### Actions du joueur
 
-**Vous êtes libres de choisir**
+> **À définir librement par l’équipe de développement.**
+
+---
 
 ### Contraintes de développement
 
-**Vous êtes libres de choisir**
+> **À définir librement par l’équipe de développement.**
+
+---
 
 ### Fonctionnalités et scénarios avancés
 
-**Fonctionnalités :**
+**Fonctionnalités prévues :**
 
-- Capacité spécial "Pré-audit" pour voir le pourcentage de santé d'un pôle à l'avance
-- Système de niveau avec difficultés : Facile , Moyen , Hard
-- Stats du joueur affichées avec une(des) jauge(s)
+- **Compétence spéciale “Pré-audit”** : permet au joueur de connaître à l’avance la santé d’un pôle
+- **Système de difficulté** : plusieurs niveaux (Facile, Moyen, Difficile)
+- **Interface de statistiques** : affichage des points de compétence et de crédibilité à l’aide de jauges visuelles
