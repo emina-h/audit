@@ -101,7 +101,11 @@ Si les statistiques du joueur sont insuffisantes face aux exigences d’un pôle
 
 Auditer un pôle permet, selon son état, de révéler des **indices** sur l’état de santé des pôles adjacents.  
 Le joueur peut ainsi déduire quelles zones sont critiques… mais devra s’assurer d’avoir accumulé suffisamment de points pour y accéder.  
-Ce système fonctionne comme une mécanique de type “boss fight” où il faut monter en niveau pour débloquer certaines zones.
+Ce systèsme fonctionne comme une mécanique de type “boss fight” où il faut monter en niveau pour débloquer certaines zones.
+
+##### Interface
+
+- Un écran de fin de jeu et un écran de début de jeu
 
 ---
 
@@ -123,11 +127,18 @@ Voici quelques situations types prévues dans le jeu :
 
 > **À définir librement par l’équipe de développement.**
 
+Cependant, voici des idées que nous pouvons vous fournir :
+
+- Déplacement (dans un jeu en 3D ou 2D)
+- Intéraction avec des PNJ/objets
+
 ---
 
 ### Contraintes de développement
 
 > **À définir librement par l’équipe de développement.**
+
+Cependant, si vous souhaitez poursuivre notre projet, il est fait en Web avec React et Typescript.
 
 ---
 
@@ -138,3 +149,4 @@ Voici quelques situations types prévues dans le jeu :
 - **Compétence spéciale “Pré-audit”** : permet au joueur de connaître à l’avance la santé d’un pôle
 - **Système de difficulté** : plusieurs niveaux (Facile, Moyen, Difficile)
 - **Interface de statistiques** : affichage des points de compétence et de crédibilité à l’aide de jauges visuelles
+- Possibilité de choix du nombre de service à la génération de l'entreprise dans laquelle nous allons opérer
