@@ -146,7 +146,7 @@ Autres justifications : je trouve que le métier d'auditeur est mis en valeur de
 
 ## Cahier des charges 
 
-Pour un exemple de ce qui est attenu, voir https://gitlab.unistra.fr/T234/t4-exemple
+Pour un exemple de ce qui est attendu, voir https://gitlab.unistra.fr/T234/t4-exemple
 
 - Objectifs pédagogiques
   - [x] Cette partie est informative et correspond au style de l'exemple.
