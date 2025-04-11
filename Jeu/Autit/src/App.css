@@ -118,7 +118,7 @@
 }
 
 .devdur {
-  top: 55%;
+  top: 65%;
   left: 70%;
 }
 
@@ -287,27 +287,6 @@
   line-height: 2em;
 }
 
-.content-EndGame {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: fit-content;
-  height: auto;
-  background-color: rgb(231, 231, 231);
-  border: 6px solid #5e548e;
-  padding: 3rem;
-  z-index: 2;
-  border-radius: 50px;
-}
-
-.content-EndGame p {
-  font-size: 1.2vw;
-  display: flex;
-  align-items: center;
-  line-height: 2em;
-}
-
 .icon-large {
   font-size: 2vw;
   vertical-align: middle;
@@ -319,4 +298,7 @@
   font-size: 2vw;
   vertical-align: middle;
   margin-right: 5px;
+  font-weight: 900;
+  color: #ffca38;
+  filter: drop-shadow(0 0 15px #f5cb5c) drop-shadow(0 0 15px #f5cb5c);
 }

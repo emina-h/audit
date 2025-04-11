@@ -280,7 +280,7 @@ function App() {
   // check si on a audit tt les services
   if (gameEnded == false && moy == 100) {
     setGameEnded(true);
-    toast.success("😁 Bravo ! Vous avez terminé le jeu ! 🎉", {
+    toast.success("Bravo ! Vous avez terminé le jeu ! 🎉🎉🎉🎉", {
       position: "top-center",
       autoClose: 200000,
     });
@@ -336,8 +336,8 @@ function App() {
       {showHelp && (
         <div className="content-help">
           <p>
-            <div className="question-marks icon-spe">{"?"}</div> : Suspicion,
-            plus il y en plus la santé du service est critique
+            <div className="icon-spe">{"?"}</div> : Suspicion, plus il y en plus
+            la santé du service est critique
           </p>
           <p>
             <FaChalkboardTeacher className="icon-large" /> : Services
