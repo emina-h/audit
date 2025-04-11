@@ -15,13 +15,15 @@ Un simulateur d'auditeur interne qui simule l'audit complet d'une grande organis
 
 ### Captures d'écran
 
-![screenshot](./img/Capture%20d’écran_2025-04-10_17-18-10.png)
+![screenshot](./img/Capture%20d’écran_2025-04-11_09-32-35.png)
 
 ### Procédures d'installation et d'exécution
 
 - cloner le projet
 
 ```
+$ git clone git@git.unistra.fr:dylan-paulin-nikita/t4.git
+
 $ cd Projet/Jeu/Autit
 $ npm install
 $ npm run dev
