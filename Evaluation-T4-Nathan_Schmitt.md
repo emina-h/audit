@@ -89,8 +89,8 @@ Les étapes du projet tuteuré T2 sont les suivantes :
 
 ## GIT 
 - Organisation
-  - [ ] Les fichiers sources suivent une organisation et des règles de nommage clairement établie.
-  - [ ] Les fichiers sources sont tous partagés et organisés.
+  - [X] Les fichiers sources suivent une organisation et des règles de nommage clairement établie.
+  - [X] Les fichiers sources sont tous partagés et organisés.
   - [x] Certains fichiers sources ne sont pas partagés ou leur organisation laisse à désirer.
 - Versioning
   - [ ] La granularité des commits est pertinente et les commits sont clairement et systématique renseignés.
